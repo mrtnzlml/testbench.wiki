@@ -10,3 +10,15 @@ public function testDatabase()
 }
 ```
 Pretty easy, right?
+
+Database tests can be very expensive and long running. You can mark them as slow:
+
+```php
+public function testDatabaseSqls()
+{
+	$this->changeRunLevel(\Testbench::SLOW);
+	//expensive test
+}
+```
+
+It will skip this test if you run it with low runlevel (0 is default). You have to set `RUNLEVEL` environment variable to run this test: `> RUNLEVEL=10 vendor/bin/run-tests ...`
