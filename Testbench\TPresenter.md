@@ -1,3 +1,27 @@
+Testing actions should be as simple as possible. Testbench is doing only necessary tests to ensure there is no error in presenter lifecycle. Example tests of homepage can look as follows:
+
+```php
+use \Testbench\TPresenter;
+public function testHomepage()
+{
+	$this->checkAction('Homepage:default');
+}
+```
+You can try more complicated presenter destinations:
+
+```php
+use \Testbench\TPresenter;
+public function testDestinations()
+{
+	$this->checkAction('Homepage:default');
+	$this->checkAction('Homepage:');
+	$this->checkAction(':Homepage:default');
+	$this->checkAction('Module:Presenter:');
+	$this->checkAction('Module:Presenter:default');
+	$this->checkAction(':Module:Presenter:default');
+}
+```
+
 Testing restricted areas
 -----------
 ```php
@@ -32,7 +56,6 @@ public function testSignal()
 }
 ```
 
-
 Testing forms
 -----------
 ```php
@@ -58,6 +81,36 @@ public function testSearchForm()
 }
 ```
 
+It works even with CSRF protection enabled. You don't have to care about it. Testbench is clever... :) But there is more. `checkForm` is by default checking if redirect was performed. This is most common scenario. You can disable this test by fourth parameter:
+
+```php
+use \Testbench\TPresenter;
+public function testSearchForm()
+{
+	$this->checkForm('action-name', 'form-name', [
+		'input' => 'value',
+	], FALSE);
+
+	//or test redirect to the specific URL:
+	$this->checkForm('action-name', 'form-name', [
+		'input' => 'value',
+	], '/x/y/z');
+}
+```
+
+And what if you have AJAX forms? No problem, just use `checkAjaxForm` method:
+
+```php
+use \Testbench\TPresenter;
+public function testSearchForm()
+{
+	$this->checkAjaxForm('action-name', 'form-name', [
+		'input' => 'value',
+	]);
+}
+```
+This tests expects JSON output and redirect is not expected. But if you want to combine classic and AJAX form, you can set fourth parameter (string - URL path). In this case two tests will be performed - classic form test with redirect to the URL and AJAX test without redirect (but with JSON output).
+
 Testing redirects
 -----------
 ```php
@@ -66,19 +119,6 @@ public function testRedirect()
 {
 	$this->checkRedirect('action-name');
 	$this->checkRedirect('action-name', '/presenter/action'); //optional destination URL
-}
-```
-
-Testing exceptions
------------
-Yes, this is just pure Nette\Tester. But stay tuned... :)
-```php
-use \Testbench\TPresenter;
-public function testRenderException()
-{
-	Tester\Assert::exception(function () {
-		$this->checkAction('exception');
-	}, 'Latte\CompileException');
 }
 ```
 

@@ -1,24 +1,30 @@
 Working with database (Doctrine)
 -----------
 Testbench is taking care of database creation and deletion. It can also load SQLs. Now it's up to you. Get entity manager and do whatever you want to do:
+
 ```php
 use \Testbench\TDoctrine;
+
 public function testDatabase()
 {
 	$em = $this->getEntityManager();
 	//Tester\Assert::...
 }
 ```
+
 Pretty easy, right?
 
 Database tests can be very expensive and long running. You can mark them as slow:
 
 ```php
+use \Testbench\TCompiledContainer;
+use \Testbench\TDoctrine;
+
 public function testDatabaseSqls()
 {
-	$this->changeRunLevel(\Testbench::SLOW);
+	$this->changeRunLevel(\Testbench::SLOW); //or $this->markTestAsSlow();
 	//expensive test
 }
 ```
 
-It will skip this test if you run it with low runlevel (0 is default). You have to set `RUNLEVEL` environment variable to run this test: `> RUNLEVEL=10 vendor/bin/run-tests ...`
+It will skip this test if you run it with low runlevel (0 is default). You have to set `RUNLEVEL` environment variable to run this test: `$ RUNLEVEL=10 vendor/bin/run-tests ...`
