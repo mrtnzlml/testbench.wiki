@@ -22,7 +22,7 @@ use \Testbench\TNetteDatabase;
 
 public function testDatabaseSqls()
 {
-	$this->changeRunLevel(\Testbench::SLOW); //or $this->markTestAsSlow();
+	$this->changeRunLevel(\Testbench::SLOW); //or $this->markTestAsVerySlow();
 	//expensive test
 }
 ```
