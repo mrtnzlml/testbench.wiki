@@ -111,6 +111,20 @@ public function testSearchForm()
 ```
 This tests expects JSON output and redirect is not expected. But if you want to combine classic and AJAX form, you can set fourth parameter (string - URL path). In this case two tests will be performed - classic form test with redirect to the URL and AJAX test without redirect (but with JSON output).
 
+There is also possibility to test to test whatever is filed required or not. But be aware, that this feature is only experimental and it's api may change in the feature:
+
+```php
+$this->checkForm('Presenter:default', 'form1', [
+	'a' => 'b',
+	'test' => [
+		\Nette\Forms\Form::REQUIRED => TRUE,
+		'value',
+	],
+], '/x/y');
+```
+
+It will throw `Tester\AssertException` if tested field should be defined as required, but it's not.
+
 Testing redirects
 -----------
 ```php
