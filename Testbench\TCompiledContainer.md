@@ -15,11 +15,12 @@ It's of course possible to get service using `$this->getService('Nette\Applicati
 
 ```php
 $refreshedContainer = $this->refreshContainer([
-	'test' => [
-		'xxx' => ['yyy'],
-	],
+	'extensions' => ['test' => 'Testbench\FakeExtension'],
+	'services' => ['test' => 'Testbench\FakeExtension'],
+	'test' => ['xxx' => ['yyy']],
 ]);
 Assert::same(['xxx' => ['yyy']], $refreshedContainer->parameters['test']);
+Assert::type('Testbench\FakeExtension', $extension = $refreshedContainer->getService('test'));
 ```
 
 If you have slow tests it can be useful to change `RUNLEVEL`. Runlevel is environment variable and default value is zero. Higher value means slower tests:
