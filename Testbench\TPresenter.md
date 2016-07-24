@@ -144,6 +144,12 @@ use \Testbench\TPresenter;
 public function testJsonOutput()
 {
 	$this->checkJson('json-action');
+
+	$this->checkJsonScheme('Presenter:json', [ //scheme must be the same
+		'string' => [
+			1234 => [],
+		],
+	]);
 }
 ```
 
