@@ -28,3 +28,28 @@ public function testDatabaseSqls()
 ```
 
 It will skip this test if you run it with low runlevel (0 is default). You have to set `RUNLEVEL` environment variable to run this test: `$ RUNLEVEL=10 vendor/bin/run-tests ...`
+
+There are also Doctrine migrations available. To enable them you have to use `Zenify\DoctrineMigrations` extension and enable migrations in configuration. Basic configuration may look like this:
+
+```neon
+doctrine:
+	driver: pdo_mysql
+	user: root
+	password: '...'
+	dbname: testbench_empty
+
+extensions:
+	migrations: Zenify\DoctrineMigrations\DI\MigrationsExtension
+	- Symnedi\EventDispatcher\DI\EventDispatcherExtension #migrations
+
+migrations:
+	directory: %appDir%/../Migrations
+	namespace: Testbench\Migrations
+
+testbench:
+	url: http://test.bench/
+	migrations: yes
+	sqls:
+		- %testsDir%/_helpers/sqls/mysql_1.sql
+		- %testsDir%/_helpers/sqls/mysql_2.sql
+```
