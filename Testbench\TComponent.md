@@ -14,6 +14,19 @@ public function testComponentRender()
 ```
 See: https://tester.nette.org/#toc-assert-match
 
+It's also possible to send parameters to the render method via third parameter of `checkRenderOutput` like this:
+
+```php
+use \Testbench\TComponent;
+
+public function testComponentRender()
+{
+	$control = new \Component;
+	$this->checkRenderOutput($control, '<strong>OK%A%', ['OK']);
+	$this->checkRenderOutput($control, __DIR__ . '/Component.expected', [1, '2']);
+}
+```
+
 If you only need to attach `IComponent` to the presenter you can use `attachToPresenter`:
 
 ```php
