@@ -46,6 +46,15 @@ public function tearDown()
 }
 ```
 
+You can use check if user is logged in:
+```php
+use \Testbench\TPresenter;
+public function testUser()
+{
+	$isUserLoggedIn = $this->isUserLoggedIn();
+}
+```
+
 Testing signals
 -----------
 ```php
